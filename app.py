@@ -219,7 +219,7 @@ zaglaviti agenta na pogrešnoj reklami (vidi eksperiment E4a, ε = 0).
 | **Slučajni izbor** | uvek (100 %) | samo kao referenca; ne uči ništa |
 | **Epsilon-Greedy** | fiksni udeo ε, nasumično | jednostavna, laka za objašnjenje; dobra kad su razlike velike; ε treba podesiti, a istraživanje nikad ne prestaje |
 | **UCB** | deterministički, bonus za retko prikazivane reklame | kada želimo ponovljivo ponašanje bez slučajnosti i garanciju regreta; osetljiv na parametar c |
-| **Thompson Sampling** | verovatnosno, iz Beta raspodela | najčešće najmanji regret, posebno kod niskog CTR-a i bliskih verovatnoća; prirodno smanjuje istraživanje |
+| **Thompson Sampling** | verovatnosno, iz Beta raspodela | najmanji regret u E1 sa početnim parametrima; ne zahteva podešavanje parametra; prirodno smanjuje istraživanje (podešeni UCB/ε-Greedy ga u E2/E3 mogu nadmašiti) |
 
 **Metrike:** kumulativna nagrada (broj klikova), kumulativni regret = Σ(p* − p izabrane reklame),
 udeo optimalnih izbora, i za svaku – srednja vrednost i standardna devijacija preko ponavljanja.

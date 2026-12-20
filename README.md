@@ -88,7 +88,8 @@ streamlit run app.py                # 6. aplikacija se otvara na http://localhos
 ```
 
 Kraća varijanta: `bash run.sh` (sama kreira `.venv`, instalira pakete i pokreće aplikaciju).
-Brza provera eksperimenata (T = 1000): `python -m experiments.run_experiments --quick`.
+Brza provera eksperimenata (T = 1000): `python -m experiments.run_experiments --quick` – rezultati idu u
+`results/quick/` (nije na GitHub-u), a originalni rezultati u `results/` ostaju netaknuti.
 Deaktiviranje okruženja: `deactivate`. Na Windows-u se aktivira sa `.\.venv\Scripts\Activate.ps1`.
 
 Projekat ne koristi API ključeve, spoljne servise ni modele, pa `.env` nije potreban.
@@ -103,6 +104,8 @@ Projekat ne koristi API ključeve, spoljne servise ni modele, pa `.env` nije pot
   regret, nagrada, % optimalnih, istraživanje vs. eksploatacija, broj prikaza po reklami, izvoz CSV.
 - **Rezultati eksperimenata:** tabele i grafikoni iz `results/`, parametri i verzije biblioteka.
 - **Neispravni ulazi:** manje od 5 reklama, vrednost van [0, 1], tekst umesto broja → jasna poruka, bez pada.
+
+![Aplikacija – poređenje strategija](docs/screenshots/app_poredjenje.png)
 
 ## 6. Eksperimentalni postupak
 
@@ -133,34 +136,51 @@ Projekat ne koristi API ključeve, spoljne servise ni modele, pa `.env` nije pot
 | UCB (c = √2) | 128 ± 14 (98 %) | 165 ± 16 (56 %) | 127.1 ± 2.2 (21 %) |
 | **Thompson Sampling** | **24 ± 7 (99.8 %)** | **74 ± 33 (82 %)** | **54.9 ± 9.6 (86 %)** |
 
-Glavni zaključci:
+Napomena: E1 koristi **početne parametre** (ε = 0.1, c = √2, Beta(1,1)); zaključci ispod važe za ta podešavanja.
 
-1. **Thompson Sampling** ima najmanji regret u sva tri scenarija i najmanju varijabilnost u odnosu na
-   Epsilon-Greedy – istraživanje se samo smanjuje kako raste sigurnost.
-2. **Epsilon-Greedy** je jednostavan i dobar kad su razlike velike, ali stalno troši ε prikaza na
-   nasumične reklame (regret raste linearno) i ima veliku std (ponekad se „zaključa“ na pogrešnoj reklami).
-3. **UCB sa c = √2** je odličan na lakom scenariju, ali kod **niskog CTR-a** previše istražuje:
-   bonus √(ln t / n) je mnogo veći od razlika od nekoliko procenata, pa je skoro kao slučajni izbor.
-   Sa c = 0.1 (E3) regret pada sa 127 na 21 – **c mora da odgovara skali nagrada**.
-4. **Uticaj ε (E2):** optimum je ε ≈ 0.05 (lak, težak) i ε ≈ 0.2 (realističan CTR); ε = 0 je najgori,
-   a veliko ε (0.5) troši previše prikaza.
+Glavni zaključci (vrednosti iz `results/e1_poredjenje_strategija.csv`, `e2_…`, `e3_…`, `e4_…`):
 
-**E4 – neuspešni i granični slučajevi**
+1. **U E1, sa početnim parametrima, Thompson Sampling ima najmanji kumulativni regret** u sva tri
+   scenarija (24.5 / 74.5 / 54.9) i najveći udeo optimalnih izbora u poslednjih 10 % koraka.
+   - Na realističnom CTR-u prednost nad Epsilon-Greedy je mala i manja od rasipanja
+     (54.9 ± 9.6 prema 56.0 ± 40.2); po ostvarenoj kumulativnoj nagradi tu je Epsilon-Greedy čak
+     neznatno ispred (196.0 prema 194.1 klikova), jer nagrada sadrži i slučajnost samih klikova.
+   - Standardna devijacija regreta kod TS je manja nego kod Epsilon-Greedy u sva tri scenarija,
+     ali UCB ima još manju std na teškom i realističnom scenariju (15.5 i 2.2).
+2. **TS nije najbolji uz podešene parametre drugih strategija:** UCB sa c = 0.5 na lakom scenariju
+   ima regret 18.3 (TS 24.5), UCB sa c = 0.1 na realističnom CTR-u 21.2 (TS 54.9), a Epsilon-Greedy
+   sa ε = 0.05 na teškom 70.3 (TS 74.5) i sa ε = 0.2 na realističnom 47.7 (E2, E3). Prednost TS je što
+   dobro radi **bez podešavanja** parametra.
+3. **Epsilon-Greedy (ε = 0.1)** uvek nasumično prikazuje ~8 % reklama (udeo istraživanja 8.0–8.7 %),
+   pa mu regret i posle učenja raste linearno; velika std (npr. 87 ± 75 na teškom scenariju) pokazuje
+   da se u nekim ponavljanjima duže zadrži na pogrešnoj reklami.
+4. **UCB sa c = √2** na lakom scenariju ima 98 % optimalnih izbora na kraju (regret 128), ali kod
+   **niskog CTR-a** previše istražuje (80 % koraka): bonus √(ln t / n) je mnogo veći od razlika od
+   nekoliko procenata, pa je regret 127.1, blizu slučajnog izbora (137.6). Sa c = 0.1 (E3) regret pada
+   na 21.2 – **c mora da odgovara skali nagrada**.
+5. **Uticaj ε (E2):** najmanji regret daje ε = 0.05 (lak: 123, težak: 70) i ε = 0.2 (realističan CTR: 48);
+   ε = 0 je najgori u sva tri scenarija, a ε = 0.5 troši previše prikaza na nasumične reklame.
 
-- **ε = 0 (čisto pohlepno):** u **66.7 %** ponavljanja najčešće prikazivana reklama nije najbolja
-  (agent se zaključa na prvoj reklami koja da klik); regret 1267 ± 980.
-- **Dve skoro iste reklame (0.495 vs 0.50):** sve strategije ostaju oko 50 % „optimalnih“ izbora –
-  posle 5000 koraka ne mogu da ih razlikuju. Regret je ipak mali (TS 45.8), jer je greška jeftina.
-- **Kratak horizont (200 koraka, nizak CTR):** očekuje se samo ~4–10 klikova, premalo za učenje;
-  sve strategije su blizu slučajnog izbora.
+**E4 – neuspešni i granični slučajevi** (`results/e4_granicni_slucajevi.csv`)
+
+- **ε = 0 (čisto pohlepno), lak scenario:** u **66.7 %** ponavljanja najčešće prikazivana reklama nije
+  najbolja (agent ostaje na reklami koja je prva dala klik); regret 1267 ± 980, 33.3 % optimalnih izbora.
+- **Granični scenario – dve skoro iste reklame (0.495 vs 0.50):** u poslednjih 10 % koraka
+  **slučajni izbor ima oko 20 % optimalnih izbora** (20.2 %, tj. 1/5), a strategije koje uče samo
+  51–57 % (Epsilon-Greedy 51.2 %, UCB 51.6 %, TS 57.0 %) – posle 5000 koraka praktično ne razlikuju
+  R4 i R5. Regret je ipak mali (TS 45.8 ± 16.6, slučajni 607.0), jer je zamena R5 sa R4 jeftina greška.
+- **Kratak horizont (200 koraka, realističan CTR):** očekuje se samo ~4.5–10 klikova, premalo za učenje.
+  Udeo optimalnih izbora je 11.7 % (slučajni), 13.2 % (UCB), 16.8 % (TS) i 24.4 % (Epsilon-Greedy),
+  a regret 4.0–5.6; ovde je Epsilon-Greedy najbolji, a nijedna strategija ne nauči pouzdano.
 
 ## 8. Kada je koja strategija pogodna
 
-| Situacija | Preporuka |
+| Situacija | Preporuka (na osnovu E1–E4) |
 |---|---|
-| Treba nešto jednostavno i lako objašnjivo, razlike su velike | Epsilon-Greedy sa malim ε (0.05–0.1) |
-| Želi se determinističko ponašanje i teorijska garancija | UCB, uz c prilagođen skali nagrada |
-| Nizak CTR, bliske verovatnoće, mali broj prikaza | Thompson Sampling |
+| Treba nešto jednostavno i lako objašnjivo, razlike su velike | Epsilon-Greedy sa malim ε (0.05–0.1); nikako ε = 0 |
+| Parametar se ne može unapred podesiti | Thompson Sampling – najmanji regret u E1 sa početnim parametrima |
+| Želi se gotovo determinističko ponašanje i parametar se može podesiti | UCB, uz c prilagođen skali nagrada (c = 0.1–0.5 kod niskog CTR-a) |
+| Veoma mali broj prikaza | nijedna strategija ne uči pouzdano (E4c); potrebno je više podataka |
 | Merenje „bez pristrasnosti“ / A/B test | slučajni izbor (ali uz najveći gubitak klikova) |
 
 ## 9. Ograničenja i mogućа unapređenja
