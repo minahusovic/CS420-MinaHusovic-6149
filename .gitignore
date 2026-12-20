@@ -13,3 +13,6 @@ __pycache__/
 
 # Streamlit lokalna podešavanja
 .streamlit/secrets.toml
+
+# Izlaz brze provere (python -m experiments.run_experiments --quick)
+results/quick/

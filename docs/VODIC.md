@@ -89,7 +89,7 @@ regret nikad nije negativan; eksperiment je ponovljiv.
 
 ```bash
 python -m experiments.run_experiments           # T = 5000, 30 ponavljanja, ~2 min
-python -m experiments.run_experiments --quick   # T = 1000, brza provera
+python -m experiments.run_experiments --quick   # T = 1000, brza provera -> results/quick/
 python -m experiments.run_experiments --steps 10000 --runs 50   # sopstvena podešavanja
 ```
 
@@ -147,5 +147,5 @@ pip install -r requirements.txt
 python -m pytest -q && python -m experiments.run_experiments --quick && streamlit run app.py
 ```
 
-Napomena: `--quick` prepisuje `results/` sa T = 1000; posle provere pokreni pun eksperiment
-(`python -m experiments.run_experiments`) da bi README tabele odgovarale fajlovima.
+Napomena: `--quick` piše u `results/quick/` (u `.gitignore`), pa originalni rezultati u `results/`
+ostaju netaknuti i odgovaraju tabelama u README-u.

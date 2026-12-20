@@ -2,9 +2,10 @@
 
 Pokretanje (iz korenskog direktorijuma projekta, sa aktiviranim .venv):
     python -m experiments.run_experiments           # puna verzija (~2–4 min)
-    python -m experiments.run_experiments --quick   # brza provera (~15 s)
+    python -m experiments.run_experiments --quick   # brza provera (~30 s)
 
 Rezultati: results/*.csv, results/figures/*.png, results/run_info.json
+Brza provera (--quick) piše u results/quick/ i NE prepisuje originalne rezultate.
 """
 from __future__ import annotations
 
@@ -25,8 +26,9 @@ from src.plots import PALETTE, plot_arm_counts, plot_explore_exploit, plot_metri
 from src.simulation import run_experiment
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "results"          # originalni (puni) rezultati
 FIGS = RESULTS / "figures"
+QUICK_DIR = RESULTS / "quick"       # izlaz za --quick, odvojen od originalnih rezultata
 
 # ---- Parametri eksperimenata (sve na jednom mestu) -------------------------
 BASE_SEED = 42
@@ -132,12 +134,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="CS420-P01 eksperimenti")
     parser.add_argument("--steps", type=int, default=5000, help="broj koraka T (podrazumevano 5000)")
     parser.add_argument("--runs", type=int, default=30, help="broj nezavisnih ponavljanja (najmanje 30)")
-    parser.add_argument("--quick", action="store_true", help="brza provera: T=1000, 30 ponavljanja")
+    parser.add_argument("--quick", action="store_true", help="brza provera: T=1000, 30 ponavljanja; piše u results/quick/")
     args = parser.parse_args()
     T, R = (1000, 30) if args.quick else (args.steps, args.runs)
     if R < 30:
         print("UPOZORENJE: tema zahteva najmanje 30 ponavljanja.")
 
+    global RESULTS, FIGS
+    if args.quick:
+        RESULTS = QUICK_DIR          # originalni rezultati u results/ ostaju netaknuti
+        FIGS = RESULTS / "figures"
     FIGS.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     print(f"Pokrećem eksperimente: T={T}, ponavljanja={R}, seme={BASE_SEED}")
