@@ -2,7 +2,8 @@
 
 **Predmet:** CS420 – Primene veštačke inteligencije (2026/2027)
 **Tema:** P01 – Adaptivni izbor reklamnog sadržaja (oblast: donošenje složenih odluka)
-**Student:** Mina Husović, broj indeksa 6149
+**Student:** Mina Husović, broj indeksa 6149  
+**GitHub:** https://github.com/minahusovic/CS420-MinaHusovic-6149
 
 ## 1. Problem i cilj
 
