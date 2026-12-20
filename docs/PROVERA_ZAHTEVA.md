@@ -38,6 +38,8 @@
 | Najmanje jedan neuspešan / granični slučaj | E4 a/b/c | ✓ |
 | Streamlit: unos, pokretanje, rezultati, grafikoni, poređenje, neispravni ulazi | `app.py` | ✓ |
 | PowerPoint 10–15 slajdova sa arhitekturom, metodama, eksperimentima, rezultatima, ograničenjima, etikom, izvorima, AI deklaracijom | `docs/CS420-P01-MinaHusovic-6149.pptx` (15 slajdova) | ✓ |
+| Stvarni snimak ekrana aplikacije u prezentaciji | slajd 13, `docs/screenshots/` | ✓ |
+| Brza provera (`--quick`) ne prepisuje originalne rezultate | piše u `results/quick/` | ✓ |
 | AI alati navedeni u README i prezentaciji | README §12, slajd 15 | ✓ |
 | Bez lozinki / API ključeva | nema ih | ✓ |
 
@@ -47,5 +49,5 @@
 2. Napraviti GitHub repozitorijum `CS420-MinaHusovic-6149` i commit-ovati postepeno (VODIC korak 8) –
    istoriju commit-a ne može niko drugi da napravi umesto tebe.
 3. Pokrenuti projekat na svom Mac-u u novom `.venv` (VODIC korak 9).
-4. Pregledati prezentaciju, dopuniti je sopstvenim tumačenjem i snimkom ekrana aplikacije.
+4. Pregledati prezentaciju i dopuniti je sopstvenim tumačenjem.
 5. Proći kroz VODIC i biti spremna da objasniš svaki modul i promeniš parametar uživo.
