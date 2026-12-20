@@ -1,0 +1,63 @@
+{
+  "koraka_T": 5000,
+  "ponavljanja": 30,
+  "osnovno_seme": 42,
+  "seme_okruzenja": "42 + r (r = 0..29), isto za sve strategije",
+  "seme_strategije": "42 + 100000 + r",
+  "epsilon_podrazumevano": 0.1,
+  "ucb_c_podrazumevano": 1.4142135623730951,
+  "epsilon_vrednosti": [
+    0.0,
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "ucb_c_vrednosti": [
+    0.1,
+    0.5,
+    1.4142135623730951,
+    3.0
+  ],
+  "scenariji": {
+    "lak (velika razlika)": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.7
+    ],
+    "težak (bliske verovatnoće)": [
+      0.45,
+      0.47,
+      0.5,
+      0.52,
+      0.55
+    ],
+    "realističan CTR (niske verovatnoće)": [
+      0.01,
+      0.015,
+      0.02,
+      0.03,
+      0.05,
+      0.025,
+      0.012,
+      0.018
+    ],
+    "granični (skoro iste najbolje)": [
+      0.2,
+      0.3,
+      0.4,
+      0.495,
+      0.5
+    ]
+  },
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "streamlit": "1.68.0",
+  "trajanje_s": 116.2
+}

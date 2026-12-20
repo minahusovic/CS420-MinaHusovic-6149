@@ -1,0 +1,10 @@
+slučaj,opis,vrednost,strategija,kum. nagrada (sr.),kum. nagrada (std),kum. regret (sr.),kum. regret (std),kum. regret (95% CI ±),% optimalnih (ukupno),"% optimalnih (ukupno, std)",% optimalnih (posl. 10%),"% optimalnih (posl. 10%, std)",% istraživanja,% istraživanja (std),CTR (sr.),najbolji mogući CTR
+"a) Greedy ε=0, lak scenario",% ponavljanja u kojima je najčešće prikazivana reklama NIJE najbolja,66.667,Epsilon-Greedy (ε=0),2229.767,984.653,1267.037,979.89,350.649,33.325,47.93,33.333,47.946,0.0,0.0,0.446,0.7
+b) granični (skoro iste najbolje),% optimalnih izbora ostaje oko 50 % (ne razlikuje R4 i R5),20.167,Slučajni izbor,1884.267,34.059,607.005,8.708,3.116,19.879,0.482,20.167,1.746,79.879,0.551,0.377,0.5
+b) granični (skoro iste najbolje),% optimalnih izbora ostaje oko 50 % (ne razlikuje R4 i R5),51.18,Epsilon-Greedy (ε=0.1),2422.233,35.591,75.883,13.187,4.719,54.333,41.227,51.18,44.233,8.01,0.372,0.484,0.5
+b) granični (skoro iste najbolje),% optimalnih izbora ostaje oko 50 % (ne razlikuje R4 i R5),51.58,UCB (c=1.4),2358.433,34.997,135.24,13.609,4.87,43.65,5.629,51.58,23.155,50.17,3.047,0.472,0.5
+b) granični (skoro iste najbolje),% optimalnih izbora ostaje oko 50 % (ne razlikuje R4 i R5),56.967,Thompson Sampling,2466.467,31.537,45.797,16.614,5.945,51.826,26.067,56.967,28.751,25.455,9.964,0.493,0.5
+"c) realističan CTR, samo 200 koraka",% optimalnih izbora u celom periodu,11.7,Slučajni izbor,4.533,2.013,5.558,0.133,0.048,11.7,2.011,12.5,5.981,66.733,20.057,0.023,0.05
+"c) realističan CTR, samo 200 koraka",% optimalnih izbora u celom periodu,24.4,Epsilon-Greedy (ε=0.1),6.233,2.979,3.996,1.712,0.613,24.4,32.73,32.167,42.562,7.533,2.24,0.031,0.05
+"c) realističan CTR, samo 200 koraka",% optimalnih izbora u celom periodu,13.167,UCB (c=1.4),5.033,1.956,5.429,0.093,0.033,13.167,1.341,12.0,4.472,64.917,13.188,0.025,0.05
+"c) realističan CTR, samo 200 koraka",% optimalnih izbora u celom periodu,16.8,Thompson Sampling,5.367,2.266,5.136,0.383,0.137,16.8,5.462,19.0,13.608,56.833,18.084,0.027,0.05

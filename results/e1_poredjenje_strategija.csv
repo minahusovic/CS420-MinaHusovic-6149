@@ -1,0 +1,13 @@
+scenario,strategija,kum. nagrada (sr.),kum. nagrada (std),kum. regret (sr.),kum. regret (std),kum. regret (95% CI ±),% optimalnih (ukupno),"% optimalnih (ukupno, std)",% optimalnih (posl. 10%),"% optimalnih (posl. 10%, std)",% istraživanja,% istraživanja (std),CTR (sr.),najbolji mogući CTR
+lak (velika razlika),Slučajni izbor,1690.167,25.835,1803.813,14.633,5.237,19.879,0.482,20.167,1.746,80.06,0.484,0.338,0.7
+lak (velika razlika),Epsilon-Greedy (ε=0.1),3291.867,39.585,202.78,29.442,10.536,90.685,1.865,92.04,1.09,7.977,0.398,0.658,0.7
+lak (velika razlika),UCB (c=1.4),3368.533,37.462,128.027,13.599,4.866,93.613,0.732,98.22,1.35,6.283,0.737,0.674,0.7
+lak (velika razlika),Thompson Sampling,3471.467,34.189,24.457,6.628,2.372,98.795,0.383,99.84,0.199,1.109,0.324,0.694,0.7
+težak (bliske verovatnoće),Slučajni izbor,2485.333,35.214,260.647,2.604,0.932,19.879,0.482,20.167,1.746,79.763,0.424,0.497,0.55
+težak (bliske verovatnoće),Epsilon-Greedy (ε=0.1),2653.867,80.559,87.404,75.376,26.973,61.915,36.457,70.793,38.752,8.015,0.375,0.531,0.55
+težak (bliske verovatnoće),UCB (c=1.4),2588.3,33.864,164.677,15.525,5.555,40.855,5.979,56.04,16.916,57.303,5.167,0.518,0.55
+težak (bliske verovatnoće),Thompson Sampling,2672.8,52.103,74.488,33.371,11.942,69.089,16.217,81.867,18.046,26.765,11.463,0.535,0.55
+realističan CTR (niske verovatnoće),Slučajni izbor,114.167,11.87,137.571,0.759,0.272,12.529,0.449,12.767,1.385,86.586,0.885,0.023,0.05
+realističan CTR (niske verovatnoće),Epsilon-Greedy (ε=0.1),196.033,42.826,56.034,40.223,14.394,52.958,38.507,64.267,40.653,8.703,0.439,0.039,0.05
+realističan CTR (niske verovatnoće),UCB (c=1.4),122.533,10.737,127.104,2.205,0.789,17.725,1.258,21.107,5.56,80.339,1.441,0.025,0.05
+realističan CTR (niske verovatnoće),Thompson Sampling,194.1,17.58,54.851,9.615,3.441,62.143,7.201,86.087,9.337,35.161,5.83,0.039,0.05
